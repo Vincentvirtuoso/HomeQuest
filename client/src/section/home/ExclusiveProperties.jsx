@@ -31,7 +31,7 @@ const ExclusiveProperties = () => {
         <SectionTitle
           title="Exclusive Properties by HomeQuest"
           color="black"
-          size="lg"
+          size="md"
           align="center"
           subtitle="Carefully selected listings you won’t find anywhere else."
         />

@@ -62,6 +62,7 @@ export const properties = [
       email: "david@affilhomes.com",
       photo: "images/agents/david.png",
     },
+    units: 3,
   },
 
   {

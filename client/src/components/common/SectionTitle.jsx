@@ -44,7 +44,13 @@ const SectionTitle = ({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.7 }}
-          className="text-base md:text-lg text-gray-200 mt-4 max-w-2xl mx-auto"
+          className={`text-base md:text-lg ${
+            color === "white"
+              ? "text-gray-200"
+              : color === "primary"
+              ? "text-secondary"
+              : "text-gray-500"
+          } mt-4 max-w-2xl mx-auto`}
         >
           {subtitle}
         </motion.p>

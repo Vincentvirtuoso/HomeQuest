@@ -16,7 +16,7 @@ const Router = createBrowserRouter([
         element: <PropertyLayout />,
         children: [
           { index: true, element: <FindProperties /> },
-          { path: ":id/detail", element: <PropertyDetail /> },
+          { path: ":id/details", element: <PropertyDetail /> },
         ],
       },
     ],

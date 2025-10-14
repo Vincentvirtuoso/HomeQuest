@@ -1,11 +1,13 @@
 import React from "react";
-import { FiMenu, FiSearch } from "react-icons/fi";
+import { FiMenu, FiSearch, FiShoppingCart } from "react-icons/fi";
 import { useScrollTracker } from "../../hooks/useScrollTracker";
 import logo from "/images/logo.png";
+import { useCart } from "../../context/CartContext";
 
 const Navbar = () => {
   const { scrollY } = useScrollTracker();
   const isScrolled = scrollY > 55;
+  const { items } = useCart();
 
   return (
     <nav
@@ -27,8 +29,14 @@ const Navbar = () => {
       </div>
 
       <div className="flex items-center gap-3">
-        <div className="flex items-center h-10 w-10 bg-white/10 justify-center rounded-full">
+        <div className="flex items-center h-10 w-10 bg-white/10 justify-center rounded-full -mr-3">
           <FiSearch className="text-xl cursor-pointer" />
+        </div>
+        <div className="flex relative h-10 w-10 items-center justify-center">
+          <span className="absolute right-1 top-0.5 h-4 w-4 bg-primary flex items-center justify-center text-xs text-black rounded-full">
+            {items?.length || 0}
+          </span>
+          <FiShoppingCart />
         </div>
         <FiMenu className="text-xl cursor-pointer" />
       </div>
