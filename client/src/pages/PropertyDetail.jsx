@@ -1,29 +1,29 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useParams } from "react-router-dom";
-import { FaBed, FaBath, FaCar, FaRegFilePdf, FaTag } from "react-icons/fa";
+import { FaBed, FaBath, FaCar, FaRegFilePdf } from "react-icons/fa";
 import {
-  MdHouse,
-  MdHouseSiding,
   MdOutlineSquareFoot,
+  MdHouseSiding,
   MdOutlineTag,
-  MdSchool,
 } from "react-icons/md";
 import {
   LuFile,
   LuPlus,
   LuMinus,
-  LuSchool,
-  LuHouse,
   LuDoorOpen,
   LuTag,
+  LuMapPin,
+  LuShieldCheck,
+  LuCheck,
+  LuTags,
+  LuConstruction,
 } from "react-icons/lu";
 import Divider from "../components/common/Divider";
 import { useCart } from "../context/CartContext";
 import { properties } from "../data/properties";
 import PropertyOverview from "../section/propertyDetail/PropertyOverview";
 import InfoCard from "../components/ui/InfoCard";
-import { FiTag } from "react-icons/fi";
 
 const PropertyDetail = () => {
   const { id } = useParams();
@@ -54,6 +54,18 @@ const PropertyDetail = () => {
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+
+        {/* STATUS + TYPE BADGES */}
+        <div className="absolute top-6 left-6 flex gap-2">
+          <span className="bg-secondary text-white text-xs px-3 py-1 rounded-full uppercase shadow">
+            {property.status}
+          </span>
+          <span className="bg-white/20 backdrop-blur-md text-white text-xs px-3 py-1 rounded-full border border-white/30">
+            {property.type}
+          </span>
+        </div>
+
+        {/* TITLE */}
         <div className="absolute bottom-6 left-6 text-white">
           <motion.h1
             initial={{ y: 30, opacity: 0 }}
@@ -63,12 +75,15 @@ const PropertyDetail = () => {
           >
             {property.name}
           </motion.h1>
-          <p className="text-gray-200 mt-1">{property.location?.address}</p>
+          <p className="text-gray-200 mt-1 flex items-center gap-2">
+            <LuMapPin />{" "}
+            {`${property.location.address}, ${property.location.city}, ${property.location.state}, ${property.location.country}`}
+          </p>
         </div>
       </motion.div>
 
       {/* ===== MAIN GRID ===== */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mt-10">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-10">
         {/* ===== LEFT SECTION ===== */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -81,10 +96,13 @@ const PropertyDetail = () => {
             <div>
               <p className="text-sm text-gray-500">Price</p>
               <p className="text-2xl font-bold text-secondary flex items-center gap-1">
-                <LuTag />${property.price.toLocaleString()}
+                <LuTag />${property.price?.toLocaleString() || 0}
+              </p>
+              <p className="text-sm text-gray-500 mt-1">
+                ${property.pricePerSqFt?.toLocaleString() || 0} per sq. ft.
               </p>
             </div>
-            <span className="bg-primary text-white text-sm px-4 py-2 rounded-full font-semibold shadow-sm">
+            <span className="bg-primary text-sm px-4 py-2 rounded-full font-semibold shadow-sm">
               {property.category}
             </span>
           </div>
@@ -100,7 +118,6 @@ const PropertyDetail = () => {
               direction="column"
               bordered
               size="md"
-              color="primary"
             />
             <InfoCard
               icon={FaBath}
@@ -109,7 +126,6 @@ const PropertyDetail = () => {
               direction="column"
               bordered
               size="md"
-              color="primary"
             />
             <InfoCard
               icon={FaCar}
@@ -118,17 +134,25 @@ const PropertyDetail = () => {
               direction="column"
               bordered
               size="md"
-              color="primary"
             />
             <InfoCard
               icon={MdOutlineSquareFoot}
               label="Square Feet"
-              value={property.sqFeet.toLocaleString()}
+              value={property.sqFeet?.toLocaleString() || 0}
               direction="column"
               bordered
               size="md"
-              color="primary"
             />
+            {property.lotSize && (
+              <InfoCard
+                icon={MdHouseSiding}
+                label="Lot Size"
+                value={property.lotSize}
+                direction="column"
+                bordered
+                size="md"
+              />
+            )}
             {property.units && (
               <InfoCard
                 icon={LuDoorOpen}
@@ -137,7 +161,16 @@ const PropertyDetail = () => {
                 direction="column"
                 bordered
                 size="md"
-                color="primary"
+              />
+            )}
+            {property.builtYear && (
+              <InfoCard
+                icon={LuConstruction}
+                label="Built Year"
+                value={property.builtYear}
+                direction="column"
+                bordered
+                size="md"
               />
             )}
           </div>
@@ -154,8 +187,8 @@ const PropertyDetail = () => {
               transition={{ duration: 0.5 }}
               className="mt-8"
             >
-              <h2 className="text-xl font-semibold mb-3 flex items-center gap-2">
-                <LuFile className="text-primary" /> Documents
+              <h2 className="text-xl font-semibold mb-3 flex items-center gap-2 text-secondary">
+                <LuFile /> Documents
               </h2>
               <ul className="space-y-2">
                 {property.documents.map((doc, i) => (
@@ -163,7 +196,7 @@ const PropertyDetail = () => {
                     key={i}
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-3 p-3 border rounded-lg hover:bg-gray-100 transition"
+                    className="flex items-center gap-3 p-3 border border-secondary/40 hover:border-secondary rounded-lg hover:bg-gray-300/10 transition"
                   >
                     <FaRegFilePdf className="text-red-500" />
                     <a
@@ -174,6 +207,11 @@ const PropertyDetail = () => {
                     >
                       {doc.name}
                     </a>
+                    {doc.verified && (
+                      <span className="ml-auto text-xs flex items-center gap-1 bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
+                        <LuShieldCheck size={14} /> Verified
+                      </span>
+                    )}
                   </motion.li>
                 ))}
               </ul>
@@ -197,7 +235,7 @@ const PropertyDetail = () => {
                   key={i}
                   src={`/${img}`}
                   alt={`Gallery ${i}`}
-                  className="w-full h-24 object-cover rounded-lg cursor-pointer hover:scale-105 transition-transform"
+                  className="w-full h-24 object-cover rounded-lg cursor-pointer hover:scale-102 transition-transform"
                   whileHover={{ scale: 1.05 }}
                 />
               ))}
@@ -240,6 +278,66 @@ const PropertyDetail = () => {
                 Add to Cart
               </motion.button>
             )}
+          </div>
+
+          {/* TAGS */}
+          {property.tags?.length > 0 && (
+            <div className="mt-6 flex flex-wrap gap-2">
+              {property.tags.map((tag, i) => (
+                <span
+                  key={i}
+                  className="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded-full border border-gray-500/20 flex items-center gap-1.5"
+                >
+                  <LuTags />
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* FEATURES */}
+          {property.features?.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="mt-8"
+            >
+              <h2 className="text-xl font-semibold mb-3 flex items-center gap-2 text-secondary">
+                <LuDoorOpen /> Features
+              </h2>
+              <div className="grid grid-cols-2 gap-3">
+                {property.features.map((feature, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center gap-2 bg-emerald-300/10 border border-emerald-500/30 rounded-lg px-3 py-2"
+                  >
+                    <LuCheck className="text-emerald-400 text-xl" />
+                    <span className="text-gray-700 text-sm font-medium truncate ">
+                      {feature}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {/* AGENT INFO */}
+          <div className="mt-8 p-4 border rounded-xl bg-gray-50 border-gray-500/20">
+            <h3 className="text-lg font-semibold mb-3">Property Agent</h3>
+            <div className="flex items-center gap-3">
+              <img
+                src={`/${property.agent.photo}` || "/images/logo.png"}
+                alt={property.agent.name}
+                className="w-12 h-12 rounded-full object-cover grayscale-80"
+              />
+              <div>
+                <p className="font-medium text-gray-800">
+                  {property.agent.name}
+                </p>
+              </div>
+            </div>
           </div>
         </motion.aside>
       </div>

@@ -60,7 +60,7 @@ export const properties = [
       name: "David Johnson",
       phone: "+234 802 345 6789",
       email: "david@affilhomes.com",
-      photo: "images/agents/david.png",
+      photo: "images/logo.png",
     },
     units: 3,
   },
@@ -132,7 +132,7 @@ export const properties = [
       name: "Sarah Williams",
       phone: "+234 803 678 4567",
       email: "sarah@affilhomes.com",
-      photo: "images/agents/sarah.png",
+      photo: "images/logo.png",
     },
   },
 
@@ -203,7 +203,7 @@ export const properties = [
       name: "Michael Brown",
       phone: "+234 812 333 4444",
       email: "michael@affilhomes.com",
-      photo: "images/agents/michael.png",
+      photo: "images/logo.png",
     },
   },
 
@@ -280,7 +280,7 @@ export const properties = [
       name: "Grace Obinna",
       phone: "+234 813 500 9090",
       email: "grace@affilhomes.com",
-      photo: "images/agents/grace.png",
+      photo: "images/logo.png",
     },
   },
 
@@ -343,7 +343,7 @@ export const properties = [
       name: "John Adeyemi",
       phone: "+234 802 600 4455",
       email: "john@affilhomes.com",
-      photo: "images/agents/john.png",
+      photo: "images/logo.png",
     },
   },
 ];

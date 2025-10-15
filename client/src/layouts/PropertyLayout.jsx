@@ -45,19 +45,13 @@ const PropertyLayout = () => {
 
       {/* Content Wrapper */}
       <motion.main
-        className="flex-1 w-full max-w-7xl mx-auto px-5 md:px-10 py-10"
+        className="flex-1 w-full max-w-7xl mx-auto px-5 md:px-10 py-7"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.3 }}
       >
         <Outlet />
       </motion.main>
-
-      {/* Footer (Optional) */}
-      <footer className="bg-gray-100 py-6 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} AffilHomes — Your Trusted Real Estate
-        Partner
-      </footer>
     </div>
   );
 };

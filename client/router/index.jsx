@@ -4,6 +4,7 @@ import Home from "../src/pages/Home";
 import PropertyLayout from "../src/layouts/PropertyLayout";
 import FindProperties from "../src/pages/FindProperties";
 import PropertyDetail from "../src/pages/PropertyDetail";
+import Cart from "../src/pages/Cart";
 
 const Router = createBrowserRouter([
   {
@@ -19,6 +20,7 @@ const Router = createBrowserRouter([
           { path: ":id/details", element: <PropertyDetail /> },
         ],
       },
+      { path: "cart", element: <Cart /> },
     ],
   },
 ]);

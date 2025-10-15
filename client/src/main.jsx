@@ -4,11 +4,14 @@ import { RouterProvider } from "react-router-dom";
 import "./index.css";
 import Router from "../router/index.jsx";
 import { CartProvider } from "./context/CartContext.jsx";
+import { ToastProvider } from "./context/ToastManager.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <CartProvider>
-      <RouterProvider router={Router} />
+      <ToastProvider>
+        <RouterProvider router={Router} />
+      </ToastProvider>
     </CartProvider>
   </StrictMode>
 );

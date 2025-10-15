@@ -11,9 +11,9 @@ const InfoCard = ({
   size = "md", // 'sm' | 'md' | 'lg'
   color = "secondary",
   bg = "white",
-  shadow = true,
+  shadow = false,
   onClick,
-  hoverable = true,
+  hoverable = false,
   className = "",
 }) => {
   const sizeClasses = {
