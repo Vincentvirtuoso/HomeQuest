@@ -13,6 +13,7 @@ import logo from "/images/logo.png";
 import { useCart } from "../../context/CartContext";
 import { useNavigate } from "react-router-dom";
 import MiniCartDrawer from "../../section/cart/MiniCartDrawer";
+import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 
 const Navbar = () => {
   const { scrollY } = useScrollTracker();
@@ -22,6 +23,8 @@ const Navbar = () => {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  useBodyScrollLock(menuOpen);
 
   const navLinks = [
     { label: "Home", to: "/" },
@@ -121,7 +124,7 @@ const Navbar = () => {
             transition={{ type: "spring", stiffness: 100, damping: 18 }}
             className="fixed top-0 right-0 w-2/3 h-screen bg-white shadow-2xl z-40 flex flex-col p-6"
           >
-            <div className="flex justify-between items-center mb-6">
+            <div className="flex justify-between items-center my-6">
               <img src={logo} alt="logo" className="w-8 h-8" />
               <FiX
                 className="text-2xl cursor-pointer"
