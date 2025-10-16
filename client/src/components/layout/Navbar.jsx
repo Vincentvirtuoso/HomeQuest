@@ -11,9 +11,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useScrollTracker } from "../../hooks/useScrollTracker";
 import logo from "/images/logo.png";
 import { useCart } from "../../context/CartContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, NavLink } from "react-router-dom";
 import MiniCartDrawer from "../../section/cart/MiniCartDrawer";
-import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
+import Divider from "../common/Divider";
+import { IoBriefcaseOutline } from "react-icons/io5";
+import { FaHandHoldingUsd, FaUserTie } from "react-icons/fa";
+import { MdOutlineAddHomeWork } from "react-icons/md";
 
 const Navbar = () => {
   const { scrollY } = useScrollTracker();
@@ -24,13 +27,38 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  useBodyScrollLock(menuOpen);
-
   const navLinks = [
     { label: "Home", to: "/" },
-    { label: "Properties", to: "/properties" },
+    { label: "Properties", to: "/property/list" },
     { label: "About", to: "/about" },
     { label: "Contact", to: "/contact" },
+  ];
+
+  const actions = [
+    {
+      label: "Become an Agent",
+      icon: <FaUserTie className="text-lg" />,
+      color: "text-blue-600",
+      bg: "hover:bg-blue-50",
+    },
+    {
+      label: "Become a Buyer",
+      icon: <MdOutlineAddHomeWork className="text-lg" />,
+      color: "text-emerald-600",
+      bg: "hover:bg-emerald-50",
+    },
+    {
+      label: "Switch to Agent Mode",
+      icon: <IoBriefcaseOutline className="text-lg" />,
+      color: "text-indigo-600",
+      bg: "hover:bg-indigo-50",
+    },
+    {
+      label: "Switch to Buyer Mode",
+      icon: <FaHandHoldingUsd className="text-lg" />,
+      color: "text-amber-600",
+      bg: "hover:bg-amber-50",
+    },
   ];
 
   return (
@@ -120,40 +148,61 @@ const Navbar = () => {
           <motion.div
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
-            exit={{ x: "100%" }}
+            exit={{ x: "105%" }}
             transition={{ type: "spring", stiffness: 100, damping: 18 }}
-            className="fixed top-0 right-0 w-2/3 h-screen bg-white shadow-2xl z-40 flex flex-col p-6"
+            className="fixed top-18 right-2 w-70 max-h-[70vh] bg-white text-secondary shadow-2xl z-40 flex flex-col p-6 overflow-hidden rounded-2xl"
           >
-            <div className="flex justify-between items-center my-6">
-              <img src={logo} alt="logo" className="w-8 h-8" />
-              <FiX
-                className="text-2xl cursor-pointer"
-                onClick={() => setMenuOpen(false)}
-              />
-            </div>
-            <div className="flex flex-col gap-6 text-lg text-gray-700">
-              {navLinks.map((link) => (
-                <motion.button
-                  key={link.to}
-                  whileHover={{ x: 5 }}
-                  transition={{ type: "tween" }}
-                  onClick={() => {
-                    navigate(link.to);
-                    setMenuOpen(false);
-                  }}
+            <div className="flex flex-col gap-6 text-lg text-gray-700 max-h-[400px] overflow-hidden items-center overflow-y-auto">
+              {navLinks.map(({ to, label }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  className={({ isActive }) =>
+                    `${isActive ? "text-shadow-md" : ""} text-[15px]`
+                  }
                 >
-                  {link.label}
+                  <motion.button
+                    whileHover={{ x: 5 }}
+                    transition={{ type: "tween" }}
+                    onClick={() => {
+                      setMenuOpen(false);
+                    }}
+                  >
+                    {label}
+                  </motion.button>
+                </NavLink>
+              ))}
+            </div>
+            <Divider align="center" margin="my-8" />
+            <div className="flex flex-col gap-4 text-sm">
+              <button onClick={() => navigate("/wishlist")}>
+                <FiHeart className="inline mr-2" /> Saved Properties
+              </button>
+              <button onClick={() => navigate("/profile")}>
+                <FiUser className="inline mr-2" /> My Account
+              </button>
+            </div>
+
+            <Divider align="center" margin="my-8" />
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="flex flex-col items-center gap-2 w-full"
+            >
+              {actions.map((action, i) => (
+                <motion.button
+                  key={i}
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  className={`flex items-center gap-2 w-[240px] justify-center py-2 px-4 border text-sm  border-gray-200 rounded-xl shadow-sm transition-all font-medium text-gray-700 bg-white ${action.bg}`}
+                >
+                  <span className={`${action.color}`}>{action.icon}</span>
+                  {action.label}
                 </motion.button>
               ))}
-              <div className="mt-8 flex flex-col gap-4 text-sm border-t border-gray-200 pt-6">
-                <button onClick={() => navigate("/wishlist")}>
-                  <FiHeart className="inline mr-2" /> Saved Properties
-                </button>
-                <button onClick={() => navigate("/profile")}>
-                  <FiUser className="inline mr-2" /> My Account
-                </button>
-              </div>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

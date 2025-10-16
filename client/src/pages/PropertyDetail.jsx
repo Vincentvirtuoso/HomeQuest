@@ -18,12 +18,14 @@ import {
   LuCheck,
   LuTags,
   LuConstruction,
+  LuLoaderPinwheel,
 } from "react-icons/lu";
 import Divider from "../components/common/Divider";
 import { useCart } from "../context/CartContext";
 import { properties } from "../data/properties";
 import PropertyOverview from "../section/propertyDetail/PropertyOverview";
 import InfoCard from "../components/ui/InfoCard";
+import CartQuantityUpdater from "../components/common/CartQuantityUpdater";
 
 const PropertyDetail = () => {
   const { id } = useParams();
@@ -96,10 +98,12 @@ const PropertyDetail = () => {
             <div>
               <p className="text-sm text-gray-500">Price</p>
               <p className="text-2xl font-bold text-secondary flex items-center gap-1">
-                <LuTag />${property.price?.toLocaleString() || 0}
+                <LuTag />
+                &#8358;{property.price?.toLocaleString() || 0}
               </p>
               <p className="text-sm text-gray-500 mt-1">
-                ${property.pricePerSqFt?.toLocaleString() || 0} per sq. ft.
+                &#8358;{property.pricePerSqFt?.toLocaleString() || 0} per sq.
+                ft.
               </p>
             </div>
             <span className="bg-primary text-sm px-4 py-2 rounded-full font-semibold shadow-sm">
@@ -139,6 +143,14 @@ const PropertyDetail = () => {
               icon={MdOutlineSquareFoot}
               label="Square Feet"
               value={property.sqFeet?.toLocaleString() || 0}
+              direction="column"
+              bordered
+              size="md"
+            />
+            <InfoCard
+              icon={LuLoaderPinwheel}
+              label="Status"
+              value={property.status}
               direction="column"
               bordered
               size="md"
@@ -217,6 +229,20 @@ const PropertyDetail = () => {
               </ul>
             </motion.div>
           )}
+
+          <div className="mt-8">
+            <h3 className="text-lg font-semibold mb-2 flex items-center gap-2 text-secondary">
+              <LuMapPin /> Location
+            </h3>
+            <iframe
+              title="Property Map"
+              width="100%"
+              height="250"
+              loading="lazy"
+              style={{ borderRadius: "12px" }}
+              src={`https://www.google.com/maps?q=${property.location.coordinates[0]},${property.location.coordinates[1]}&z=15&output=embed`}
+            ></iframe>
+          </div>
         </motion.div>
 
         {/* ===== RIGHT SIDEBAR ===== */}
@@ -224,7 +250,7 @@ const PropertyDetail = () => {
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
-          className="bg-white p-6 rounded-2xl shadow-lg flex flex-col justify-between"
+          className="bg-white p-6 rounded-2xl shadow-lg flex flex-col"
         >
           {/* GALLERY */}
           <div>
@@ -245,40 +271,11 @@ const PropertyDetail = () => {
           <Divider align="center" />
 
           {/* CART SECTION */}
-          <div>
-            {isInCart ? (
-              <div className="flex items-center justify-between border border-secondary rounded-full px-4 py-2 bg-gray-50 mt-4">
-                <button
-                  onClick={() => decrementQuantity(property.id)}
-                  className="p-2 rounded-full bg-secondary text-white hover:bg-secondary/80 transition"
-                >
-                  <LuMinus size={18} />
-                </button>
-                <span className="text-gray-700 font-medium">
-                  {cartItem.quantity} / {property.units} Units
-                </span>
-                <button
-                  onClick={() => incrementQuantity(property.id)}
-                  disabled={cartItem.quantity >= property.units}
-                  className={`p-2 rounded-full transition ${
-                    cartItem.quantity >= property.units
-                      ? "bg-gray-300 cursor-not-allowed"
-                      : "bg-secondary text-white hover:bg-secondary/80"
-                  }`}
-                >
-                  <LuPlus size={18} />
-                </button>
-              </div>
-            ) : (
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                onClick={handleAddToCart}
-                className="w-full mt-4 bg-secondary text-white py-3 rounded-full text-sm font-semibold hover:bg-secondary/80 transition"
-              >
-                Add to Cart
-              </motion.button>
-            )}
-          </div>
+          <CartQuantityUpdater
+            property={property}
+            className="justify-center"
+            textSize="text-sm"
+          />
 
           {/* TAGS */}
           {property.tags?.length > 0 && (
@@ -302,7 +299,7 @@ const PropertyDetail = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="mt-8"
+              className="my-5"
             >
               <h2 className="text-xl font-semibold mb-3 flex items-center gap-2 text-secondary">
                 <LuDoorOpen /> Features
@@ -323,8 +320,42 @@ const PropertyDetail = () => {
             </motion.div>
           )}
 
+          {property.lease && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="mb-5 bg-gray-50 border border-gray-200 rounded-xl p-4"
+            >
+              <h3 className="text-lg font-semibold mb-2 flex items-center gap-2 text-secondary">
+                <LuTag /> Lease Information
+              </h3>
+              <ul className="grid grid-cols-2 gap-2 text-sm text-gray-700">
+                <li>
+                  <strong>Rent Type:</strong> {property.lease.rentType}
+                </li>
+                <li>
+                  <strong>Duration:</strong> {property.lease.duration}
+                </li>
+                <li>
+                  <strong>Deposit Required:</strong>{" "}
+                  {property.lease.depositRequired ? "Yes" : "No"}
+                </li>
+                <li>
+                  <strong>Furnished:</strong>{" "}
+                  {property.lease.furnished ? "Yes" : "No"}
+                </li>
+                <li>
+                  <strong>Utilities Included:</strong>{" "}
+                  {property.lease.utilitiesIncluded ? "Yes" : "No"}
+                </li>
+              </ul>
+            </motion.div>
+          )}
+
           {/* AGENT INFO */}
-          <div className="mt-8 p-4 border rounded-xl bg-gray-50 border-gray-500/20">
+          <div className="mt-auto p-4 border rounded-xl bg-gray-50 border-gray-500/20">
             <h3 className="text-lg font-semibold mb-3">Property Agent</h3>
             <div className="flex items-center gap-3">
               <img

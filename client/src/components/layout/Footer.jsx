@@ -25,7 +25,7 @@ const Footer = ({
 }) => {
   return (
     <footer className="mt-auto bg-gray-950 text-gray-300 pt-12 pb-6 px-4 rounded-t-3xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 sm:grid-cols-2 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 xl:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 gap-10">
         {/* Brand Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

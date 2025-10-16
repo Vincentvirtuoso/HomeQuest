@@ -58,14 +58,14 @@ const MiniCartDrawer = ({ isOpen, onClose, cart }) => {
                   >
                     <div className="flex items-center gap-3">
                       <img
-                        src={item.cover}
+                        src={`/${item.cover}`}
                         alt={item.name}
                         className="w-12 h-12 rounded object-cover"
                       />
                       <div>
                         <p className="text-sm font-medium">{item.name}</p>
                         <p className="text-xs text-gray-500">
-                          ${item.price.toLocaleString()} × {item.quantity}
+                          &#8358;{item.price.toLocaleString()} × {item.quantity}
                         </p>
                       </div>
                     </div>
@@ -91,7 +91,9 @@ const MiniCartDrawer = ({ isOpen, onClose, cart }) => {
             <div className="p-4 pt-0">
               <div className="flex justify-between mb-3">
                 <p className="font-medium">Subtotal</p>
-                <p className="font-semibold">${subtotal.toLocaleString()}</p>
+                <p className="font-semibold">
+                  &#8358;{subtotal.toLocaleString()}
+                </p>
               </div>
               <button
                 onClick={() => {

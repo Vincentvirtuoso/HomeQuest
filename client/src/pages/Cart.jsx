@@ -124,7 +124,7 @@ const CartPage = () => {
                       <div>
                         <h3 className="font-semibold">{item.name}</h3>
                         <p className="text-gray-500">
-                          ${item.price.toLocaleString()}
+                          &#8358;{item.price.toLocaleString()}
                         </p>
                         <div className="flex items-center mt-2 space-x-3">
                           <button
@@ -148,7 +148,7 @@ const CartPage = () => {
 
                     <div className="flex flex-col items-end">
                       <p className="font-semibold">
-                        ${(item.price * item.quantity).toLocaleString()}
+                        &#8358;{(item.price * item.quantity).toLocaleString()}
                       </p>
                       <div className="flex gap-2 mt-2">
                         <button
@@ -180,7 +180,7 @@ const CartPage = () => {
             <h2 className="text-xl font-semibold mb-4">Order Summary</h2>
             <div className="flex justify-between mb-2">
               <p>Subtotal</p>
-              <p>${subtotal.toLocaleString()}</p>
+              <p>&#8358;{subtotal.toLocaleString()}</p>
             </div>
             {discount > 0 && (
               <div className="flex justify-between text-green-600 mb-2">
@@ -190,7 +190,7 @@ const CartPage = () => {
             )}
             <div className="flex justify-between font-semibold text-lg border-t border-gray-500/20 pt-3">
               <p>Total</p>
-              <p>${total.toLocaleString()}</p>
+              <p>&#8358;{total.toLocaleString()}</p>
             </div>
 
             <div className="mt-4">

@@ -3,6 +3,7 @@
 @theme {
   --color-primary: #dbfb1e;
   --color-secondary: #203f30;
+  --font-sans: "Inter", sans-serif;
 }
 
 * {
@@ -11,7 +12,7 @@
 
 @layer base {
   body {
-    @apply bg-white;
+    @apply bg-white font-sans;
   }
   button {
     @apply cursor-pointer;
